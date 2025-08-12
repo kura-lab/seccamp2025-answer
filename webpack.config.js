@@ -16,7 +16,7 @@
  */
 import sass from 'sass';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
-import HtmlWebpackPlugin from 'html-webpack-plugin';
+//import HtmlWebpackPlugin from 'html-webpack-plugin';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -24,14 +24,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default {
-  //entry: {
-  //  'components-bundle': './public/components.js',
-  //  //'styles-bundle': './public/style.scss',
-  //},
-  //mode: 'production',
-  //output: {
-  //  //filename: '[name].js',
-  //},
   entry: './public/components.js',
   mode: 'production',
   output: {
@@ -48,23 +40,10 @@ export default {
       {
         test: /\.scss$/,
         use: [
-          // {
-          //   loader: 'file-loader',
-          //   options: {
-          //     name: 'bundle.css',
-          //   },
-          // },
           { loader: MiniCssExtractPlugin.loader },
           { loader: 'css-loader' },
           {
             loader: 'sass-loader',
-            //options: {
-            //  implementation: sass,
-            //  webpackImporter: false,
-            //  sassOptions: {
-            //    includePaths: ['./node_modules'],
-            //  },
-            //},
           },
         ],
       },
@@ -75,12 +54,11 @@ export default {
   },
   plugins: [
     new MiniCssExtractPlugin({
-      //filename: '[name].css',
       filename: 'styles-bundle.css',
     }),
-    new HtmlWebpackPlugin({
-      template: './public/index.html',
-    }),
+    //new HtmlWebpackPlugin({
+    //  template: './views/index.html',
+    //}),
   ],
   resolve: {
     alias: {
