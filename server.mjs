@@ -61,7 +61,7 @@ app.use(session({
   }
 }));
 
-const RP_NAME = 'Seccamp 2023 Authentication & Identity Federation';
+const RP_NAME = 'Seccamp 2025 Authentication & Identity Federation';
 
 app.use((req, res, next) => {
   process.env.HOSTNAME = req.hostname;
